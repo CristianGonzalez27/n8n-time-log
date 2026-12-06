@@ -1,0 +1,46 @@
+{
+  "name": "Portable Time Log Starter",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "12419ae5-4565-42d0-ae82-a228aef20a20",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const timeZone = 'America/Bogota';\nconst now = new Date();\nconst formatter = new Intl.DateTimeFormat('en-CA', {\n  timeZone,\n  year: 'numeric',\n  month: '2-digit',\n  day: '2-digit',\n  hour: '2-digit',\n  minute: '2-digit',\n  second: '2-digit',\n  hourCycle: 'h23',\n});\nconst parts = Object.fromEntries(\n  formatter.formatToParts(now).map(({ type, value }) => [type, value]),\n);\n\nreturn [{\n  json: {\n    timestamp_utc: now.toISOString(),\n    local_date: parts.year + '-' + parts.month + '-' + parts.day,\n    local_time: parts.hour + ':' + parts.minute + ':' + parts.second,\n    time_zone: timeZone,\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "6578120c-9b8e-436d-96d3-363ef1e2b391",
+      "name": "Build timestamp"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Build timestamp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
